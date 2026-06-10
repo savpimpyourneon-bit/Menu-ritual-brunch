@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritual Brunch & Coffee — Drancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       TOKENS — modifier ici pour changer le thème
+       ============================================= */
+    :root {
+      --ivory:      #FAF7F2;
+      --cream:      #F0E8DC;
+      --espresso:   #2C1A0E;
+      --caramel:    #C8853A;
+      --caramel-lt: #E5A55A;
+      --gold:       #D4A843;      /* doré principal pour textes & labels */
+      --sage:       #7A8C6E;
+      --white:      #FFFFFF;
+      --text-main:  #2C1A0E;
+      --text-soft:  #6B5240;
+      --border:     #E2D5C3;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-card: 16px;
+      --shadow-card: 0 2px 16px rgba(44,26,14,.08);
+    }
+
+    /* ============= RESET ============= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--ivory);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============= HERO ============= */
+    .hero {
+      background: var(--espresso);
+      color: var(--white);
+      text-align: center;
+      padding: 56px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 0%, rgba(200,133,58,.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200,133,58,.18);
+      border: 1px solid rgba(200,133,58,.45);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--caramel-lt);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 12vw, 80px);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--caramel-lt);
+    }
+    .hero-subtitle {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+    }
+    .hero-info {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.8);
+    }
+    .hero-pill svg { opacity: .7; }
+
+    /* ============= NAV STICKY ============= */
+    .nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-sticky::-webkit-scrollbar { display: none; }
+    .nav-inner {
+      display: flex;
+      gap: 4px;
+      padding: 10px 16px;
+      min-width: max-content;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover  { background: var(--cream); color: var(--espresso); }
+    .nav-btn.active { background: var(--espresso); color: var(--white); }
+
+    /* ============= MAIN CONTAINER ============= */
+    .container { max-width: 680px; margin: 0 auto; padding: 0 16px 80px; }
+
+    /* ============= SECTION HEADING ============= */
+    .section { padding-top: 40px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    /* Trait doré devant le titre de section */
+    .section-line {
+      width: 3px;
+      height: 26px;
+      background: var(--gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      color: var(--gold);
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--gold);       /* sous-titres en doré */
+      margin-bottom: 20px;
+      margin-top: 4px;
+      padding-left: 13px;
+      font-weight: 500;
+    }
+
+    /* ============= FORMULE BANNER ============= */
+    .formule-banner {
+      background: var(--espresso);
+      border-radius: var(--radius-card);
+      padding: 24px 20px;
+      color: var(--white);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .formule-banner::after {
+      content: '';
+      position: absolute;
+      right: -20px; top: -20px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(200,133,58,.2);
+    }
+    .formule-banner-label {
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .formule-banner h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+    .formule-banner p {
+      font-size: 13px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.5;
+    }
+    .formule-banner .price-tag {
+      margin-top: 14px;
+      display: inline-block;
+      background: var(--caramel);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+    .formule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .formule-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      position: relative;
+    }
+    .formule-card.highlight { border-color: var(--caramel); }
+    .formule-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);       /* labels formule en doré */
+      margin-bottom: 6px;
+    }
+    .formule-card h4 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--espresso);
+    }
+    .formule-card p {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+    .formule-card .price {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--gold);       /* prix formule en doré */
+    }
+
+    /* ============= ITEM CARD ============= */
+    .items-list { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .2s;
+    }
+    .item-card:hover { box-shadow: 0 4px 24px rgba(44,26,14,.13); }
+    .item-card.popular { border-left: 3px solid var(--gold); }
+
+    .item-left { flex: 1; min-width: 0; }
+    .item-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-pop  { background: #FFF8E7; color: var(--gold); }
+    .badge-new  { background: #F0F7EE; color: var(--sage); }
+    .badge-heal { background: #F0F7EE; color: var(--sage); }
+    .badge-top  { background: #FFF8E7; color: var(--caramel); border: 1px solid rgba(200,133,58,.25); }
+
+    .item-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      color: var(--espresso);
+    }
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .item-price {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold);       /* prix des plats en doré */
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* ============= ACCOMPAGNEMENTS BOX ============= */
+    .accomp-box {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+    .accomp-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);       /* label accompagnements en doré */
+      margin-bottom: 8px;
+    }
+    .accomp-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .accomp-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* ============= DIVIDER ============= */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 36px 0 0;
+    }
+
+    /* ============= BOISSONS GRID ============= */
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .drink-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .drink-icon { font-size: 18px; margin-bottom: 4px; }
+    .drink-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+    .drink-desc { font-size: 11.5px; color: var(--text-soft); }
+    .drink-price { font-weight: 700; font-size: 14px; margin-top: 6px; color: var(--gold); }
+
+    /* Sous-titres internes boissons */
+    .subsection-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--gold);       /* sous-titres boissons en doré */
+      font-style: italic;
+    }
+
+    /* ============= FOOTER ============= */
+    .footer {
+      background: var(--espresso);
+      color: var(--white);
+      text-align: center;
+      padding: 40px 24px 48px;
+      margin-top: 48px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-style: italic;
+      color: var(--caramel-lt);
+      margin-bottom: 8px;
+    }
+    .footer-address { font-size: 13px; color: rgba(255,255,255,.6); margin-bottom: 4px; }
+    .footer-hours  { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 20px; }
+    .footer-halal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200,133,58,.18);
+      border: 1px solid rgba(200,133,58,.35);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--caramel-lt);
+    }
+
+    /* ============= RESPONSIVE ============= */
+    @media (max-width: 400px) {
+      .formule-grid { grid-template-columns: 1fr; }
+      .drinks-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======= HERO ======= -->
+<header class="hero">
+  <div class="hero-badge">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+    Halal · Fait maison
+  </div>
+  <h1>Ritual<br/><em>Brunch</em></h1>
+  <p class="hero-subtitle">& Coffee</p>
+  <div class="hero-info">
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Lun–Ven : 10h–19h
+    </span>
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Sam–Dim : 10h–20h30
+    </span>
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      11 rue Auguste Blanqui
+    </span>
+  </div>
+</header>
+
+<!-- ======= NAV STICKY ======= -->
+<nav class="nav-sticky" id="main-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="goToSection('formules')">Formules</button>
+    <button class="nav-btn" onclick="goToSection('sales')">Salé</button>
+    <button class="nav-btn" onclick="goToSection('sucres')">Sucré</button>
+    <button class="nav-btn" onclick="goToSection('toasts')">Toasts</button>
+    <button class="nav-btn" onclick="goToSection('healthy')">Healthy</button>
+    <button class="nav-btn" onclick="goToSection('boissons')">Boissons</button>
+  </div>
+</nav>
+
+<!-- ======= MAIN ======= -->
+<main class="container">
+
+  <!-- ===== FORMULES ===== -->
+  <section class="section" id="formules">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Nos Formules</h2>
+    </div>
+    <p class="section-desc">Tout est inclus — il suffit de choisir</p>
+
+    <div class="formule-banner">
+      <p class="formule-banner-label">La formule du moment</p>
+      <h3>Petit Déjeuner Ritual</h3>
+      <p>Pain toasté garni (Nutella, beurre ou confiture), pancake, jus frais pressé + boisson chaude au choix</p>
+      <span class="price-tag">18,90 €</span>
+    </div>
+
+    <div class="formule-grid">
+      <div class="formule-card highlight">
+        <p class="formule-card-label">Populaire</p>
+        <h4>Egg Muffin</h4>
+        <p>Muffin américain, œuf, cheddar, bacon ou saumon</p>
+        <p class="price">6,00 €</p>
+      </div>
+      <div class="formule-card">
+        <p class="formule-card-label">Inclus</p>
+        <h4>Accompagnement</h4>
+        <p>Frites, frites patate douce, salade ou œuf — avec chaque brunch</p>
+        <p class="price">Offert</p>
+      </div>
+    </div>
+
+    <!-- Accompagnements box -->
+    <div class="accomp-box">
+      <p class="accomp-box-title">Accompagnements au choix — inclus avec chaque brunch</p>
+      <div class="accomp-tags">
+        <span class="accomp-tag">Frites classiques</span>
+        <span class="accomp-tag">Frites patate douce</span>
+        <span class="accomp-tag">Salade verte</span>
+        <span class="accomp-tag">Œuf au plat</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== BRUNCHES SALÉS ===== -->
+  <section class="section" id="sales">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Brunches Salés</h2>
+    </div>
+    <p class="section-desc">Servis avec 1 accompagnement au choix</p>
+
+    <div class="items-list">
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-top">N° 1 le plus aimé</span></div>
+          <p class="item-name">Gaufre Salée Saumon & Avocat</p>
+          <p class="item-desc">Gaufre maison, sauce aneth, saumon, avocat, œuf</p>
+        </div>
+        <span class="item-price">24,50 €</span>
+      </div>
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-pop">N° 2 le plus aimé</span></div>
+          <p class="item-name">Pancake Salé Saumon Fumé</p>
+          <p class="item-desc">Pancake, saumon, sauce aneth, avocat, œuf</p>
+        </div>
+        <span class="item-price">23,90 €</span>
+      </div>
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-pop">N° 3 le plus aimé</span></div>
+          <p class="item-name">Gaufre Salée Tenders</p>
+          <p class="item-desc">Gaufre maison, sauce maison, tenders poulet, avocat, œuf</p>
+        </div>
+        <span class="item-price">24,50 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Burger Tenders</p>
+          <p class="item-desc">Pain brioché, sauce maison, salade, tomates, oignons rouges, œuf, cheddar</p>
+        </div>
+        <span class="item-price">24,50 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Burger du Chef</p>
+          <p class="item-desc">Pain brioché, sauce maison, bacon, salade, tomates, oignons rouges, œuf, cheddar</p>
+        </div>
+        <span class="item-price">14,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Croissant Salé Saumon Fumé</p>
+          <p class="item-desc">Croissant, sauce aneth, saumon fumé, salade, tomates cerises, œuf au plat, avocat</p>
+        </div>
+        <span class="item-price">23,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Croissant Salé Lardons</p>
+          <p class="item-desc">Croissant, lardons, bacon, oignons frits, cheddar, œuf au plat</p>
+        </div>
+        <span class="item-price">23,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Pancake Salé Saucisse</p>
+          <p class="item-desc">Pancake, sauce cheddar, saucisse, oignons caramélisés, bacon de bœuf, œuf</p>
+        </div>
+        <span class="item-price">15,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Croque Monsieur</p>
+          <p class="item-desc">Pain toasté, jambon de dinde, cheddar, mozzarella 100%, crème fraîche</p>
+        </div>
+        <span class="item-price">14,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Hot Dog</p>
+          <p class="item-desc">Pain hot-dog brioché, sauce maison, saucisse, cheddar, oignons crispy</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== BRUNCHES SUCRÉS ===== -->
+  <section class="section" id="sucres">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Brunches Sucrés</h2>
+    </div>
+    <p class="section-desc">Gaufres, pancakes et brioches perdues — topping au choix</p>
+
+    <div class="items-list">
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-pop">Populaire</span></div>
+          <p class="item-name">Pancake Nutella & Banane</p>
+          <p class="item-desc">Pancake moelleux nappé de Nutella et de banane, gourmand à souhait</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Pancake Fruits Rouges</p>
+          <p class="item-desc">Pancakes aux fruits rouges de saison, éclats de pistaches</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Pancake Pommes Caramélisées</p>
+          <p class="item-desc">Pancake moelleux aux pommes caramélisées fondantes</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Gaufre Nutella & Banane</p>
+          <p class="item-desc">Gaufre maison garnie de Nutella et banane</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Gaufre Fruits Rouges</p>
+          <p class="item-desc">Gaufre maison aux fruits rouges de saison</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Gaufre Pommes Caramélisées</p>
+          <p class="item-desc">Gaufre maison aux pommes caramélisées</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-pop">Coup de cœur</span></div>
+          <p class="item-name">Brioches Perdues Pommes Caramélisées</p>
+          <p class="item-desc">Tranches de brioches perdues, pommes caramélisées maison, éclats de noisettes</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Brioches Perdues Fruits Rouges</p>
+          <p class="item-desc">Tranches de brioches perdues, fruits rouges de saison, éclats de pistaches</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Brioches Perdues Nutella & Banane</p>
+          <p class="item-desc">Tranches de brioches perdues, Nutella, banane, éclats de noisettes</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-new">Nouveau</span></div>
+          <p class="item-name">Brioches Perdues Mangue & Passion</p>
+          <p class="item-desc">Tranches de brioches perdues, mangue et fruit de la passion</p>
+        </div>
+        <span class="item-price">18,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Gaufres Sucrées — Classique</p>
+          <p class="item-desc">Gaufre belge dorée, topping au choix : Nutella Banane / Fruits Rouges / Pommes caramélisées</p>
+        </div>
+        <span class="item-price">12,90 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <p class="item-name">Pancakes Sucrés — Classique</p>
+          <p class="item-desc">Pancakes moelleux, topping au choix : Nutella Banane / Fruits Rouges / Pommes caramélisées</p>
+        </div>
+        <span class="item-price">12,90 €</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== TOASTS ===== -->
+  <section class="section" id="toasts">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Nos Toasts</h2>
+    </div>
+    <p class="section-desc">Nouveautés — pain grillé garni avec soin</p>
+
+    <div class="items-list">
+
+      <div class="item-card popular">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-new">Nouveau</span></div>
+          <p class="item-name">Toast Avocat & Saumon</p>
+          <p class="item-desc">Pain grillé au beurre, fromage frais, écrasé d'avocat à l'ail et au citron, saumon fumé, œuf au plat — avec 1 accompagnement</p>
+        </div>
+        <span class="item-price">16,00 €</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-new">Nouveau</span></div>
+          <p class="item-name">Toast Avocat & Lardons</p>
+          <p class="item-desc">Pain toasté garni d'avocat et de lardons</p>
+        </div>
+        <span class="item-price">—</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-heal">Végétarien</span></div>
+          <p class="item-name">Toast Burrata</p>
+          <p class="item-desc">Burrata, salade, tomates cerises, sauce balsamique, pain toasté</p>
+        </div>
+        <span class="item-price">—</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== HEALTHY ===== -->
+  <section class="section" id="healthy">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Healthy Fait Maison</h2>
+    </div>
+    <p class="section-desc">Frais, léger et gourmand à la fois</p>
+
+    <div class="items-list">
+
+      <div class="item-card">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-heal">Healthy</span></div>
+          <p class="item-name">Avocado Toast Deluxe</p>
+          <p class="item-desc">Écrasé d'avocat, œufs, fromage frais, salade fraîche</p>
+        </div>
+        <span class="item-price">—</span>
+      </div>
+
+      <div class="item-card">
+        <div class="item-left">
+          <div class="item-badges"><span class="badge badge-heal">Saison</span></div>
+          <p class="item-name">Salade Composée Maison</p>
+          <p class="item-desc">Salade de saison, produits frais, vinaigrette maison</p>
+        </div>
+        <span class="item-price">—</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== BOISSONS ===== -->
+  <section class="section" id="boissons">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">Boissons</h2>
+    </div>
+    <p class="section-desc">Chaudes, froides & smoothies maison</p>
+
+    <p class="subsection-title">Boissons chaudes</p>
+    <div class="drinks-grid" style="margin-bottom:24px;">
+      <div class="drink-card">
+        <span class="drink-icon">☕</span>
+        <p class="drink-name">Café / Espresso</p>
+        <p class="drink-desc">Arabica sélectionné</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">☕</span>
+        <p class="drink-name">Latte / Cappuccino</p>
+        <p class="drink-desc">Mousse de lait onctueuse</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">☕</span>
+        <p class="drink-name">Chocolat Chaud</p>
+        <p class="drink-desc">Crémeux et gourmand</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">☕</span>
+        <p class="drink-name">Thé</p>
+        <p class="drink-desc">Sélection variée</p>
+        <p class="drink-price">—</p>
+      </div>
+    </div>
+
+    <p class="subsection-title">Jus & Smoothies maison</p>
+    <div class="drinks-grid">
+      <div class="drink-card">
+        <span class="drink-icon">✦</span>
+        <p class="drink-name">Smoothie Mangue-Passion</p>
+        <p class="drink-desc">Le plus apprécié</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">✦</span>
+        <p class="drink-name">Smoothie Fruits Rouges</p>
+        <p class="drink-desc">Fraises, framboises, myrtilles</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">✦</span>
+        <p class="drink-name">Jus d'Orange Frais</p>
+        <p class="drink-desc">Pressé à la minute</p>
+        <p class="drink-price">—</p>
+      </div>
+      <div class="drink-card">
+        <span class="drink-icon">✦</span>
+        <p class="drink-name">Cocktails sans alcool</p>
+        <p class="drink-desc">Rafraîchissants, faits maison</p>
+        <p class="drink-price">—</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <p class="footer-logo">Ritual</p>
+  <p class="footer-address">11 rue Auguste Blanqui, 93700 Drancy</p>
+  <p class="footer-address">07 45 74 94 98</p>
+  <p class="footer-hours" style="margin-top:8px;">Lun–Ven : 10h00–19h00 · Sam–Dim : 10h00–20h30</p>
+  <p class="footer-hours">Sur place & à emporter · Sans réservation</p>
+  <br/>
+  <span class="footer-halal">✓ 100% Halal · Préparé à la minute</span>
+</footer>
+
+<script>
+  // ---- Navigation ----
+  function goToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.getElementById('main-nav').offsetHeight;
+    const top  = el.getBoundingClientRect().top + window.scrollY - navH - 8;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // ---- Active nav on scroll ----
+  const sections = document.querySelectorAll('.section');
+  const navBtns  = document.querySelectorAll('.nav-btn');
+  const idToIdx  = { formules:0, sales:1, sucres:2, toasts:3, healthy:4, boissons:5 };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navBtns.forEach(b => b.classList.remove('active'));
+        const idx = idToIdx[e.target.id];
+        if (idx !== undefined) {
+          navBtns[idx].classList.add('active');
+          navBtns[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
